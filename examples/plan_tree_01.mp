@@ -36,7 +36,7 @@ beginfig(0);
   setcolumn(2, 1, "BSD");
   setcolumn(2, 2, "false");
 
-  createplannode("seqscan");
+  createplannode("scan");
   setplanqual("is\_copyleft = true");
 
   % Table 1 is the scan result.

@@ -70,15 +70,15 @@ enddef;
 def createplannode(text kind) =
   currentplannode := incr(currentplannode);
 
-  if kind = "seqscan":
+  if kind = "scan":
     plannodes[currentplannode].ninputs := 1;
-    plannodes[currentplannode].name := TEX gettexstr("SeqScan");
+    plannodes[currentplannode].name := TEX gettexstr("Relation Scan");
   elseif kind = "join":
     plannodes[currentplannode].ninputs := 2;
     plannodes[currentplannode].name := TEX gettexstr("Join");
   else:
     % Tell user that the node kind was not recognized.
-    plannodes[currentplannode].name := "XXXXXX";
+    plannodes[currentplannode].name := TEX gettexstr("XXXXXX");
   fi;
 enddef;
 

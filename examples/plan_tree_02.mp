@@ -40,7 +40,7 @@ beginfig(0);
   tables[0].ne + (2plannodespacing, 0) = tables[2].nw;
 
   % Plan 0 - scan of table 0.
-  createplannode("seqscan");
+  createplannode("scan");
   finalizeplannode(0);
   attachsingleinput(plannodes[0])(tables[0]);
   plannodes[0].result + (0, plannodespacing) = tables[1].s;
@@ -63,7 +63,7 @@ beginfig(0);
   tables[0].sw = (0, 0);
 
   % Plan 1 - scan of table 2.
-  createplannode("seqscan");
+  createplannode("scan");
   attachsingleinput(plannodes[1])(tables[2]);
   plannodes[1].result + (0, plannodespacing) = tables[3].s;
   finalizeplannode(1);
