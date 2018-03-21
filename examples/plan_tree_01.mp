@@ -51,7 +51,7 @@ beginfig(0);
 
   attachsingleinput(plannodes[0])(tables[0]);
 
-  initboundingbox(tables[0].nw)(tables[0].se);
+  initboundingbox(tables[0].sw)(tables[0].ne);
   computescalefactor(metapg.bbox);
 
   adjusttablepens;

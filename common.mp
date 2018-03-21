@@ -95,16 +95,16 @@ pair	metapg.bbox.sw, metapg.bbox.nw, metapg.bbox.ne, metapg.bbox.se;
 numeric pictureborder;
 pictureborder := 4pt;
 
-% Derive the bounding box from north-east and south-west corners.
+% Derive the bounding box from south-west and north-east corners.
 %
 % XXX If another pair of corners seems useful for some pictures, make the name
 % of this macro more specific and define additional one.
-def initboundingbox(text _nw, _se) =
-  metapg.bbox.nw := _nw + (- pictureborder, pictureborder);
-  metapg.bbox.se := _se + (pictureborder, - pictureborder);
+def initboundingbox(text _sw, _ne) =
+  metapg.bbox.sw := _sw - (pictureborder, pictureborder);
+  metapg.bbox.ne := _ne + (pictureborder, pictureborder);
 
-  metapg.bbox.sw := (xpart _nw - pictureborder, ypart _se - pictureborder);
-  metapg.bbox.ne := (xpart _se + pictureborder, ypart _nw + pictureborder);
+  metapg.bbox.se := (xpart metapg.bbox.ne, ypart metapg.bbox.sw);
+  metapg.bbox.nw := (xpart metapg.bbox.sw, ypart metapg.bbox.ne);
 enddef;
 
 % The actual box is not too useful as such, but if by drawing it in the

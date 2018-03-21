@@ -90,8 +90,7 @@ beginfig(0);
   finalizetable(4);
   plannodes[2].result + (0, plannodespacing) = tables[4].s;
 
-  initboundingbox((xpart tables[0].se, ypart plannodes[2].result))
-    (tables[2].se);
+  initboundingbox(tables[0].sw)((xpart tables[2].ne, ypart tables[4].ne));
   computescalefactor(metapg.bbox);
   adjusttablepens;
   adjustplanpens;
