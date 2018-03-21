@@ -163,11 +163,11 @@ def attachjoininputs(text node)(text left)(text right) =
   if ypart left.n > ypart right.n:
     % Each input node should be at the same distance from the vertical axe of
     % the join node.
-    left.ne + .5(right.nw - left.ne) + (0, plannodespacing)
+    left.ne + (.5(xpart right.nw - xpart left.ne), plannodespacing)
       = .5[node.lefttree, node.righttree];
   else:
     % The same, except that the right node gives us the y-coordinate.
-    right.nw - .5(right.nw - left.ne) + (0, plannodespacing) =
+    right.nw - (-.5(xpart right.nw - xpart left.ne), plannodespacing) =
       .5[node.lefttree, node.righttree];
   fi;
 enddef;
