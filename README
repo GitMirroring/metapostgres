@@ -13,7 +13,13 @@ practice, if you download MetaPost from your OS repository (typically in the
 RPM format), you'll probably find out that MetaPost depends on TeX, so TeX
 gets installed automatically too.
 
-The simplest use looks like:
+Each time you need to enable a new version of MetaPostgres, run
+
+make install
+
+in the root directory.
+
+The simplest use then looks like:
 
 cd examples
 mpost -s 'outputformat="svg"' -s 'outputtemplate="%j.svg"' -mem=internalvars \
