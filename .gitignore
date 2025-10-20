@@ -1,4 +1,8 @@
 *~
 mptextmp.*
+*.gf
 *.log
+*.png
+*.ps
 *.svg
+*.tex

@@ -21,7 +21,7 @@ METAPOSTGRES := $(if $(TEXMFHOME),$(TEXMFHOME)/metapost/base/metapostgres,\
 
 install:
 	mkdir -p $(METAPOSTGRES)
-	cp query.mp common.mp internalvars.mp table.mp plan.mp $(METAPOSTGRES)
+	cp query.mp common.mp internalvars.mp plan.mp table.mp $(METAPOSTGRES)
 
 uninstall:
 	rm -r $(METAPOSTGRES)

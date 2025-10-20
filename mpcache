@@ -1,4 +1,4 @@
-#!/bin/sh
+#!/usr/bin/bash
 #
 # Copyright (C) 2017 Antonin Houska
 #
@@ -36,7 +36,7 @@ then
 fi
 
 DVI=${INPUT/".tex"/".dvi"}
- if [ ! -f $MPCACHE/$ENTRY ]
+if [ ! -f $MPCACHE/$ENTRY ]
 then
     tex $INPUT
     cp $DVI $MPCACHE/$ENTRY
