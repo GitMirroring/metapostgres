@@ -84,11 +84,13 @@ arrowpenwidth := 1;
 color tablebgcolor, tablehdrbgcolor, tuplecolor, tuplecolorhigh,
   tablelblcolor, walbgcolor, walrecbgcolor, cmdbgcolor;
 
-tablebgcolor := hexrgbcolor("F2")("ED")("87");
+  % Colors taken from https://sronpersonalpages.nl/~pault/
+  % ("Muted qualitative, Fig. 4")
+tablebgcolor := hexrgbcolor("99")("77")("00");
 tablehdrbgcolor := hexrgbcolor("FF")("E3")("B2");
-tuplecolor := hexrgbcolor("EB")("D2")("A7");
+tuplecolor := hexrgbcolor("EE")("CC")("66");
 %tuplecolorhigh := hexrgbcolor("C2")("AD")("94");
-tuplecolorhigh := hexrgbcolor("FF")("B0")("60");
+tuplecolorhigh := hexrgbcolor("66")("99")("CC");
 tablelblcolor := hexrgbcolor("C2")("AA")("6C");
 walbgcolor := hexrgbcolor("C4")("C4")("C4");
 walrecbgcolor := hexrgbcolor("F9")("B2")("B2");
