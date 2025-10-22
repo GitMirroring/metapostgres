@@ -99,6 +99,8 @@ pair label[].ll, label[].lr, label[].ur, label[].ul;
 pair label[].lower, label[].left, label[].upper, label[].right;
 % Only text, w/o bounding box?
 boolean label[].textonly;
+% A hack to misuse the label to draw a rectangle.
+boolean label[].notext;
 
 numeric curlabel;
 curlabel := -1;
@@ -120,6 +122,7 @@ def createlabelbig(text t) =
   %label[curlabel] := TEX (setfntstrdescr & t);
   label[curlabel] := TEX gettexstrbig(t);;
   label[curlabel].textonly := false;
+  label[curlabel].notext := false;
 enddef;
 
 def createlabel(text t) =
@@ -127,6 +130,7 @@ def createlabel(text t) =
   %label[curlabel] := TEX (setfntstrdescr & t);
   label[curlabel] := TEX gettexstr(t);;
   label[curlabel].textonly := false;
+  label[curlabel].notext := false;
 enddef;
 
 
@@ -154,14 +158,6 @@ def drawlabel(text i) =
   % TODO Introduce a separate pen for labels.
   pickup arrowpen;
 
-  draw label[i] shifted (
-      % First, find the middle point of the lower edge ...
-      (label[i].ll + label[i].lr) / 2 -
-      % ... then shift the lower left corner of the letter horizontally ...
-      (lrcorner label[i] - llcorner label[i]) / 2 +
-      % ... and move the text upwards vertically.
-	(0, labelbordery + labeldpth));
-
   if not label[i].textonly:
     % Fill the area.
     fill label[i].ll--label[i].lr--label[i].ur--label[i].ul--cycle withcolor labelbgcolor;
@@ -170,6 +166,16 @@ def drawlabel(text i) =
   if not label[i].textonly:
     % Draw the bounding box.
     draw label[i].ll--label[i].ul--label[i].ur--label[i].lr--cycle;
+  fi;
+
+  if not label[i].notext:
+    draw label[i] shifted (
+	% First, find the middle point of the lower edge ...
+	(label[i].ll + label[i].lr) / 2 -
+	% ... then shift the lower left corner of the letter horizontally ...
+	(lrcorner label[i] - llcorner label[i]) / 2 +
+	% ... and move the text upwards vertically.
+	  (0, labelbordery + labeldpth));
   fi;
 enddef;
 
