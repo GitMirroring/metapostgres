@@ -343,7 +343,7 @@ enddef;
 def createwalrecord(text t) =
   curwalrec := incr(curwalrec);
   %walrecords[curwalrec] := TEX gettexstr(l);
-  walrecords[curwalrec] := TEX (setfntstrsmall & t);
+  walrecords[curwalrec] := TEX (setfntstr & t);
 enddef;
 
 def finalizewal =
@@ -409,7 +409,7 @@ enddef;
 % TeX source here than to insert line separators into the TeX source file.
 def createcmd(text t) =
   curcmd := incr(curcmd);
-  cmd[curcmd] := TEX (setfntstrsmall & t);
+  cmd[curcmd] := TEX (setfntstr & t);
 enddef;
 
 def finalizecmds =
