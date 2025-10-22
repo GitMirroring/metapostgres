@@ -220,7 +220,7 @@ def finalizetables =
   endfor;
 enddef;
 
-def drawtables =
+def drawtable(text i) =
   pair cell_ll, cell_lr, cell_llnext;
   numeric rowwidth, cellwidth, cell_l, cell_width, text_width;
   picture celltext;
@@ -229,110 +229,114 @@ def drawtables =
   path	pth;
   numeric hdroff;
 
-  pickup tablepen;
+  if not table[i].hidden:
+    % Bounding box of the table.
+    pth := table[i].ll--table[i].ul--table[i].ur--table[i].lr--
+      cycle;
+    draw pth;
+    fill pth withcolor tablebgcolor;
 
-  for i=0 upto curtable:
-    if not table[i].hidden:
-      % Bounding box of the table.
-      pth := table[i].ll--table[i].ul--table[i].ur--table[i].lr--
-	cycle;
-      draw pth;
-      fill pth withcolor tablebgcolor;
+    rowwidth := 0;
+    for j=0 upto table[i].ncols - 1:
+      rowwidth := rowwidth + table[i].width[j];
+    endfor;
 
-      rowwidth := 0;
-      for j=0 upto table[i].ncols - 1:
-	rowwidth := rowwidth + table[i].width[j];
-      endfor;
+    for j=0 upto table[i].nrows - 1:
+      % TODO Use the .left, .upper, .right and .lower fields of rows.
+      %
+      % Lower-left corner of the current cell.
+      cell_ll := table[i].ll +
+	(tbborder, tbborder + table[i].row[j].off);
 
-      for j=0 upto table[i].nrows - 1:
-	% TODO Use the .left, .upper, .right and .lower fields of rows.
-	%
-	% Lower-left corner of the current cell.
-	cell_ll := table[i].ll +
-	  (tbborder, tbborder + table[i].row[j].off);
+      for k=0 upto table[i].ncols - 1:
+	cellwidth := table[i].width[k];
+	cell_llnext := cell_ll + (cellwidth, 0);
 
-	for k=0 upto table[i].ncols - 1:
-	  cellwidth := table[i].width[k];
-	  cell_llnext := cell_ll + (cellwidth, 0);
-
-	  if not table[i].row[j].hidden:
-	    pth := cell_ll--cell_llnext--cell_llnext + (0, tbcellheight)--
-	      cell_ll + (0, tbcellheight)--cycle;
-	    draw pth;
-
-	    if table[i].row[j].highlighted:
-	      fill pth withcolor tuplecolorhigh;
-	    else:
-	      fill pth withcolor tuplecolor;
-	    fi;
-	  fi;
-
-	  cell_ll := cell_llnext;
-	endfor;
-      endfor;
-
-      % Header.
-      if table[i].has_header:
-	hdroff := table[i].row[0].off + tbcellheight + tbrowspacing;
-	cell_ll := table[i].ll + (tbborder, tbborder + hdroff);
-
-	for j=0 upto table[i].ncols - 1:
-	  cellwidth := table[i].width[j];
-	  cell_llnext := cell_ll + (cellwidth, 0);
+	if not table[i].row[j].hidden:
 	  pth := cell_ll--cell_llnext--cell_llnext + (0, tbcellheight)--
 	    cell_ll + (0, tbcellheight)--cycle;
 	  draw pth;
-	  fill pth withcolor tablehdrbgcolor;
-	  cell_ll := cell_llnext;
-	endfor;
-      fi;
 
-      % Labels. First regular rows.
-      for j=0 upto table[i].nrows - 1:
-	% Left edge of the current cell.
-	cell_l := xpart table[i].ll + tbborder;
-
-	for k=0 upto table[i].ncols - 1:
-	  cell_width := table[i].width[k];
-
-	  if known table[i].row[j].col[k] and not table[i].row[j].hidden:
-	    celltext := table[i].row[j].col[k];
-	    text_width := xpart (lrcorner celltext - llcorner celltext);
-
-	    if (table[i].align[k] = "c"):
-	      cellshiftx := cell_l + .5(cell_width - text_width);
-	    elseif table[i].align[k] = "l":
-	      cellshiftx := cell_l + tbcellspacingx;
-	    else:
-	      % The text should be right-aligned..
-	      cellshiftx := cell_l + (cell_width - text_width - tbcellspacingx);
-	    fi;
-
-	    cellshift := (cellshiftx,
-		ypart table[i].ll + tbborder + table[i].row[j].off +
-		tbcellspacingy);
-	    draw celltext shifted cellshift;
+	  if table[i].row[j].highlighted:
+	    fill pth withcolor tuplecolorhigh;
+	  else:
+	    fill pth withcolor tuplecolor;
 	  fi;
-	  cell_l := cell_l + cell_width;
-	endfor;
-      endfor;
+	fi;
 
-      % Header fields.
-      if table[i].has_header:
-	cell_l := xpart table[i].ll + tbborder;
-	for j=0 upto table[i].ncols - 1:
-	  celltext := table[i].hdr[j];
-	  cell_width := table[i].width[j];
-	  text_width := xpart (lrcorner celltext - llcorner celltext);
-	  % Header fields are centered.
-	  cellshiftx := cell_l + .5(cell_width - text_width);
-	  cellshift := (cellshiftx,
-	      ypart table[i].ll + tbborder + hdroff + tbcellspacingy);
-	  draw celltext shifted cellshift;
-	  cell_l := cell_l + cell_width;
-	endfor;
-      fi;
+	cell_ll := cell_llnext;
+      endfor;
+    endfor;
+
+    % Header.
+    if table[i].has_header:
+      hdroff := table[i].row[0].off + tbcellheight + tbrowspacing;
+      cell_ll := table[i].ll + (tbborder, tbborder + hdroff);
+
+      for j=0 upto table[i].ncols - 1:
+	cellwidth := table[i].width[j];
+	cell_llnext := cell_ll + (cellwidth, 0);
+	pth := cell_ll--cell_llnext--cell_llnext + (0, tbcellheight)--
+	  cell_ll + (0, tbcellheight)--cycle;
+	draw pth;
+	fill pth withcolor tablehdrbgcolor;
+	cell_ll := cell_llnext;
+      endfor;
     fi;
+
+    % Labels. First regular rows.
+    for j=0 upto table[i].nrows - 1:
+      % Left edge of the current cell.
+      cell_l := xpart table[i].ll + tbborder;
+
+      for k=0 upto table[i].ncols - 1:
+	cell_width := table[i].width[k];
+
+	if known table[i].row[j].col[k] and not table[i].row[j].hidden:
+	  celltext := table[i].row[j].col[k];
+	  text_width := xpart (lrcorner celltext - llcorner celltext);
+
+	  if (table[i].align[k] = "c"):
+	    cellshiftx := cell_l + .5(cell_width - text_width);
+	  elseif table[i].align[k] = "l":
+	    cellshiftx := cell_l + tbcellspacingx;
+	  else:
+	    % The text should be right-aligned..
+	    cellshiftx := cell_l + (cell_width - text_width - tbcellspacingx);
+	  fi;
+
+	  cellshift := (cellshiftx,
+	      ypart table[i].ll + tbborder + table[i].row[j].off +
+	      tbcellspacingy);
+	  draw celltext shifted cellshift;
+	fi;
+	cell_l := cell_l + cell_width;
+      endfor;
+    endfor;
+
+    % Header fields.
+    if table[i].has_header:
+      cell_l := xpart table[i].ll + tbborder;
+      for j=0 upto table[i].ncols - 1:
+	celltext := table[i].hdr[j];
+	cell_width := table[i].width[j];
+	text_width := xpart (lrcorner celltext - llcorner celltext);
+	% Header fields are centered.
+	cellshiftx := cell_l + .5(cell_width - text_width);
+	cellshift := (cellshiftx,
+	    ypart table[i].ll + tbborder + hdroff + tbcellspacingy);
+	draw celltext shifted cellshift;
+	cell_l := cell_l + cell_width;
+      endfor;
+    fi;
+  fi;
+enddef;
+
+def drawtables =
+  pickup tablepen;
+
+  for i=0 upto curtable:
+    drawtable(i);
   endfor;
 enddef;
 
@@ -422,14 +426,18 @@ def finalizecmds =
   endfor;
 enddef;
 
-def drawcmds =
+def drawcmd(text i) =
   path	pth;
 
+  pth := cmd[i].ll--cmd[i].ul--cmd[i].ur--cmd[i].lr--cycle;
+  draw pth;
+  fill pth withcolor cmdbgcolor;
+  draw cmd[i] shifted (cmd[i].ll + (tbcellspacingx, tbcellspacingy));
+enddef;
+
+def drawcmds =
   pickup tablepen;
   for i=0 upto curcmd:
-    pth := cmd[i].ll--cmd[i].ul--cmd[i].ur--cmd[i].lr--cycle;
-    draw pth;
-    fill pth withcolor cmdbgcolor;
-    draw cmd[i] shifted (cmd[i].ll + (tbcellspacingx, tbcellspacingy));
+    drawcmd(i);
   endfor;
 enddef;
